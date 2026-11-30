@@ -1,0 +1,25 @@
+name = "gimmeone"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Statische Frontend-Dateien (HTML/CSS/JS) aus ./public
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# D1-Datenbank (SQLite). database_id wird nach `wrangler d1 create` eingetragen.
+[[d1_databases]]
+binding = "DB"
+database_name = "gimmeone-db"
+database_id = "99afba1d-d1cd-426f-a3cd-51f7f5c7fb74"
+migrations_dir = "migrations"
+
+[vars]
+# Gültigkeit der Lehrer-Session in Stunden
+SESSION_TTL_STUNDEN = "12"
+# Archivierte Sitzungen nach 365 Tagen automatisch löschen (DSGVO-Löschfrist)
+ARCHIV_AUFBEWAHRUNG_TAGE = "365"
+
+[triggers]
+crons = ["0 3 * * *"]

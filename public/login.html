@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anmelden – GimmeOne</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🥇%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap narrow">
+    <section class="card">
+      <div class="brand-row center">
+        <span class="app-icon klein" role="img" aria-label="Medaille">🥇</span>
+        <p class="brand-big">GimmeOne</p>
+      </div>
+      <p class="hint center">Admin-Bereich für Lehrkräfte</p>
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Anmelden</button>
+        <button id="tab-register" class="tab" type="button">Registrieren</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <label>E-Mail
+          <input id="login-email" type="email" required autocomplete="username">
+        </label>
+        <label>Passwort
+          <input id="login-passwort" type="password" required autocomplete="current-password">
+        </label>
+        <button class="btn btn-gross" type="submit">Anmelden</button>
+      </form>
+
+      <form id="register-form" class="hidden" novalidate>
+        <label>E-Mail
+          <input id="reg-email" type="email" required autocomplete="username">
+        </label>
+        <label>Passwort (mind. 8 Zeichen)
+          <input id="reg-passwort" type="password" required minlength="8" autocomplete="new-password">
+        </label>
+        <button class="btn btn-gross" type="submit">Konto erstellen</button>
+      </form>
+
+      <p id="meldung" class="meldung"></p>
+      <p class="hint"><a href="/">Zurück zur Startseite</a> · <a href="/impressum">Impressum</a></p>
+    </section>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>
